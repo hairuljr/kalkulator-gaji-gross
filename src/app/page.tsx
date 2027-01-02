@@ -1,6 +1,8 @@
+import { connection } from "next/server";
 import { Calculator } from "@/components/Calculator";
 
-export default function Home() {
+export default async function Home() {
+  await connection();
   return (
     <div className="flex flex-1 flex-col">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">

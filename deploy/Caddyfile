@@ -1,4 +1,8 @@
 gaji.jrcomp.biz.id {
+	import base_headers
+	header X-Frame-Options "SAMEORIGIN"
+	# Keep the nonce policy served by Next.js and cover static responses.
+	header ?Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
 	encode gzip zstd
 	reverse_proxy 127.0.0.1:3100
 }
